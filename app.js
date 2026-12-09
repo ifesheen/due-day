@@ -124,7 +124,7 @@ const TYPES = {
   bill: { label: 'قبض و شارژ', color: 'var(--bill)' },
 };
 const CATS = {
-  loan: { bank: ['وام بانکی', 'bank', 'var(--loan)'], shop: ['خرید قسطی', 'bag', 'var(--sub)'], car: ['خودرو', 'car', '#a97452'], family: ['قرض‌الحسنه و دوستان', 'people', 'var(--bill)'], other: ['سایر', 'dots', '#858087'] },
+  loan: { bank: ['وام بانکی', 'bank', 'var(--loan)'], shop: ['خرید قسطی', 'bag', 'var(--sub)'], car: ['خودرو', 'car', 'var(--bill)'], family: ['قرض‌الحسنه و دوستان', 'people', '#1f9c8a'], other: ['سایر', 'dots', '#8b928b'] },
   sub: { media: ['فیلم و موسیقی', 'play'], net: ['اینترنت', 'wifi'], cloud: ['نرم‌افزار و فضای ابری', 'cloud'], sport: ['باشگاه و کلاس', 'dumbbell'], insurance: ['بیمه', 'shield'], other: ['سایر', 'dots'] },
   bill: { utility: ['آب، برق، گاز', 'bolt'], phone: ['تلفن و موبایل', 'wifi'], building: ['شارژ ساختمان', 'building'], other: ['سایر', 'dots'] },
 };
@@ -622,7 +622,7 @@ function toast(text, onUndo) {
 function applyTheme() {
   const dark = state.theme === 'dark' || (state.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#121113' : '#f3f2f1';
+  $('meta[name="theme-color"]').content = dark ? '#0d100e' : '#dfe4de';
   $('#daynight').innerHTML = [['light', 'sun', 'حالت روز', !dark], ['dark', 'moon', 'حالت شب', dark]]
     .map(([v, i, label, on]) => `<button data-act="setTheme" data-v="${v}" aria-pressed="${on}" aria-label="${label}">${icon(i, 18)}</button>`).join('');
 }
