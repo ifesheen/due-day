@@ -4,300 +4,310 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سرِ وقت · سیستم طراحی</title>
-<meta name="description" content="سیستم طراحی کوچک اپ سرِ وقت: رنگ، تایپ، اجزا، قواعد و نمونه صفحه">
+<meta name="description" content="سیستم طراحی سرِ وقت: رنگ، تایپ، اجزا، صفحه‌ها و قواعد">
 <style>
-@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Regular.ttf); font-weight: 400; font-display: swap; }
-@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Medium.ttf); font-weight: 500; font-display: swap; }
-@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-SemiBold.ttf); font-weight: 600; font-display: swap; }
-@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Bold.ttf); font-weight: 700; font-display: swap; }
-@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Black.ttf); font-weight: 900; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Medium.ttf); font-weight: 500; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Black.ttf); font-weight: 900; }
 
 :root {
-  --bg: #dfe4de; --ink: #141813; --muted: #434b43;
-  --accent: #2de2d0; --on-accent: #03201d; --accent-ink: #0c6e66; --mark: #0f8f85;
-  --sub: #4c554e; --bill: #b8491c; --warn: #9c3a0e; --dock: #1c231e;
-  --card: linear-gradient(150deg, rgba(255,255,255,.66), rgba(255,255,255,.34));
-  --edge: rgba(255,255,255,.85); --line: rgba(20,30,20,.1); --track: rgba(20,30,20,.08);
-  --shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 22px 44px -26px rgba(30,48,28,.42);
-  color-scheme: light;
+  --bg: #dfe4de; --ink: #141813; --muted: #5a635b; --accent: #2de2d0; --accent-ink: #0c6e66;
+  --on-accent: #03201d; --bill: #b8491c; --warn: #9c3a0e; --mark: #0f8f85;
+  --sys-sep: rgba(20,24,19,.09); --glass-a: rgba(255,255,255,.66); --glass-b: rgba(255,255,255,.30);
+  --glass-edge: rgba(255,255,255,.8); --glass-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 24px 48px -24px rgba(20,40,30,.28);
+  --track: rgba(20,24,19,.08); --blob1: #2de2d066; --blob2: #d7f26a55; --blob3: #ff8c5f33;
 }
 :root[data-theme="dark"] {
-  --bg: #0d100e; --ink: #f1f5ef; --muted: #b9c2b8;
-  --accent: #5ff0e0; --on-accent: #03201d; --accent-ink: #7ff5e8; --mark: #2de2d0;
-  --sub: #c5cec6; --bill: #ff8c5f; --warn: #ffab80; --dock: #0a0d0b;
-  --card: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
-  --edge: rgba(255,255,255,.15); --line: rgba(255,255,255,.1); --track: rgba(255,255,255,.11);
-  --shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 24px 48px -26px rgba(0,0,0,.85);
-  color-scheme: dark;
+  --bg: #0d100e; --ink: #f1f5ef; --muted: #aab3a9; --accent: #5ff0e0; --accent-ink: #7ff5e8;
+  --on-accent: #03201d; --bill: #ff8c5f; --warn: #ffab80; --mark: #2de2d0;
+  --sys-sep: rgba(255,255,255,.1); --glass-a: rgba(255,255,255,.14); --glass-b: rgba(255,255,255,.04);
+  --glass-edge: rgba(255,255,255,.16); --glass-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 28px 56px -28px rgba(0,0,0,.9);
+  --track: rgba(255,255,255,.12); --blob1: #2de2d02e; --blob2: #3b4a2a44; --blob3: #ff8c5f1f;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Vazirmatn, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100dvh; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 88% 12%, #c4f23066, transparent 42%), radial-gradient(circle at 6% 60%, #2de2d02e, transparent 40%); }
-:root[data-theme="dark"] body::before { background: radial-gradient(circle at 88% 12%, #2de2d02a, transparent 42%), radial-gradient(circle at 6% 60%, #2de2d01f, transparent 40%); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
-section { margin-top: 44px; }
-h2 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
-.lead { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
-.glass { background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); border-radius: 26px; padding: 22px; }
-.mono { font-family: ui-monospace, Menlo, monospace; direction: ltr; unicode-bidi: isolate; font-size: .78rem; color: var(--muted); }
+html { background: var(--bg); }
+body { font-family: Vazirmatn, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; position: relative; overflow-x: clip; -webkit-font-smoothing: antialiased; min-width: 0; }
+.bgfx { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 36px 28px 72px; }
+.svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* glass */
+.glass { background: linear-gradient(160deg, var(--glass-a), var(--glass-b)); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%); border-radius: 28px; }
+
+/* top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pill-btn { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--glass-edge); background: var(--glass-a); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: var(--ink); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.meta { font-size: .8rem; color: var(--muted); font-weight: 500; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: stretch; }
-.hero h1 { font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 900; line-height: 1.2; }
-.hero .sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-.chip-sw { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: var(--card); border: 1px solid var(--edge); font-size: .8rem; }
-.chip-sw i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: block; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stats div { border-radius: 18px; padding: 14px; background: var(--track); }
-.stats b { display: block; font-size: 1.5rem; font-weight: 900; }
-.stats span { font-size: .8rem; color: var(--muted); }
-.toggle { display: flex; justify-content: flex-start; margin-bottom: 14px; }
-.toggle button { min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: .85rem; }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-top: 28px; padding: 32px; }
+.app-ico { width: 112px; height: 112px; border-radius: 26px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 18px 34px -14px rgba(20,160,150,.6), inset 0 1px 0 rgba(255,255,255,.5); }
+.app-ico svg { width: 60px; height: 60px; }
+.eyebrow { font-size: .82rem; font-weight: 700; color: var(--accent-ink); letter-spacing: 0; }
+h1 { font-size: 3.1rem; font-weight: 900; line-height: 1.25; margin-top: 2px; }
+.lede { color: var(--muted); font-size: 1.02rem; margin-top: 6px; max-width: 560px; }
 
-/* colours */
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.sw { border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); }
-.sw .c { height: 92px; display: flex; align-items: flex-end; padding: 10px; font-weight: 700; font-size: .82rem; }
-.sw .t { padding: 10px 12px 12px; }
-.sw .t b { display: block; font-size: .9rem; }
-.sw .t small { color: var(--muted); font-size: .74rem; }
-.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
-.pairs div { border-radius: 16px; padding: 12px 14px; font-size: .85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.pairs small { font-weight: 500; opacity: .85; }
+/* sections */
+section { margin-top: 56px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+h2 { font-size: 1.6rem; font-weight: 900; }
+.sec-head p { color: var(--muted); font-size: .92rem; }
+
+/* colour */
+.colors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.swatch { border-radius: 24px; padding: 10px; background: var(--glass-a); border: 1px solid var(--glass-edge); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: var(--glass-shadow); }
+.swatch .chip { height: 96px; border-radius: 18px; border: 1px solid var(--sys-sep); }
+.swatch b { display: block; font-size: .98rem; margin: 10px 4px 2px; }
+.swatch small { display: block; margin: 0 4px; color: var(--muted); font-size: .76rem; line-height: 1.7; font-variant-numeric: tabular-nums; direction: ltr; text-align: right; }
+.swatch .use { font-size: .8rem; color: var(--muted); margin: 6px 4px 4px; }
 
 /* type */
-.type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.specimen { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 900; line-height: 1.2; }
-.weights { display: grid; gap: 4px; margin-top: 12px; }
-.weights div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: 8px 0; }
-.scale { display: grid; gap: 0; }
-.scale div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding: 10px 0; }
-.scale div:first-child { border-top: 0; }
+.type { padding: 8px 26px; }
+.trow { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--sys-sep); }
+.trow:first-child { border-top: 0; }
+.trow .spec { font-size: .78rem; color: var(--muted); direction: ltr; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-large { font-size: 2.1rem; font-weight: 900; line-height: 1.3; }
+.t-title { font-size: 1.4rem; font-weight: 800; }
+.t-head { font-size: 1.05rem; font-weight: 700; }
+.t-body { font-size: .95rem; font-weight: 500; }
+.t-cap { font-size: .78rem; font-weight: 500; color: var(--muted); }
+.digits { font-size: 1.4rem; font-weight: 700; direction: ltr; text-align: right; unicode-bidi: isolate; }
 
 /* components */
-.comp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.comp > div { display: grid; gap: 14px; align-content: start; }
-.comp h3 { font-size: .9rem; color: var(--muted); font-weight: 700; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.btn { min-height: 44px; padding: 0 20px; border-radius: 18px; font-weight: 700; font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--edge); background: var(--card); color: var(--ink); }
-.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 12px 22px -14px #14a096; }
-.btn.danger { color: var(--warn); }
-.btn.sm { min-height: 40px; border-radius: 99px; padding: 0 16px; }
-.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--edge); background: var(--card); font-weight: 600; font-size: .85rem; }
-.tag[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.pay { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--track); background: var(--card); display: grid; place-items: center; color: var(--muted); }
-.pay.done { background: var(--mark); border-color: var(--mark); color: var(--bg); }
-.bar { height: 8px; border-radius: 8px; background: var(--track); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 62%; background: var(--accent); border-radius: 8px; }
-.card-demo { padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); display: grid; gap: 10px; }
-.card-demo .k { font-size: .78rem; color: var(--muted); }
-.card-demo .v { font-size: 1.6rem; font-weight: 900; }
-.field { display: grid; gap: 6px; }
-.field span { font-size: .78rem; color: var(--muted); font-weight: 600; }
-.field input { min-height: 44px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); padding: 0 13px; font: inherit; color: var(--ink); text-align: right; }
-.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 18px; background: var(--track); }
-.seg button { min-height: 40px; border-radius: 14px; font-weight: 600; font-size: .86rem; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.dock-demo { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 5px; border-radius: 99px; background: var(--dock); color: #fff; border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
-.dock-demo i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.75); }
-.dock-demo i.on { background: #fff; color: #141813; }
-.dock-demo i.add { width: 56px; height: 56px; background: var(--accent); color: var(--on-accent); }
-.dock-demo svg { width: 22px; height: 22px; }
-.toast-demo { border-radius: 18px; padding: 10px 16px; background: var(--card); border: 1px solid var(--edge); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .85rem; }
-.toast-demo b { color: var(--accent-ink); font-weight: 900; }
+.comp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card-pad { padding: 22px; display: grid; gap: 14px; align-content: start; }
+.card-pad h3 { font-size: .95rem; font-weight: 700; color: var(--muted); }
+.list { overflow: hidden; }
+.lrow { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-top: 1px solid var(--sys-sep); min-height: 60px; }
+.lrow:first-child { border-top: 0; }
+.lrow .ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(45,226,208,.2); color: var(--accent-ink); }
+.lrow .ico.bill { background: rgba(184,73,28,.16); color: var(--bill); }
+.lrow .ico.sub { background: var(--track); color: var(--muted); }
+.lrow .txt { flex: 1; min-width: 0; }
+.lrow .txt b { display: block; font-size: .98rem; font-weight: 700; }
+.lrow .txt small { color: var(--muted); font-size: .8rem; }
+.lrow .val { font-weight: 700; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.lrow .chev { width: 16px; height: 16px; color: var(--muted); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { min-height: 44px; padding: 0 20px; border-radius: 16px; font: inherit; font-weight: 700; font-size: .92rem; border: 0; cursor: default; display: inline-flex; align-items: center; gap: 8px; }
+.btn.fill { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 22px -12px rgba(20,160,150,.8); }
+.btn.tint { background: rgba(45,226,208,.2); color: var(--accent-ink); }
+.btn.plain { background: transparent; color: var(--accent-ink); padding: 0 12px; }
+.btn.danger { background: rgba(156,58,14,.14); color: var(--warn); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 12px; background: var(--track); }
+.seg span { min-height: 36px; display: grid; place-items: center; border-radius: 10px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.seg span.on { background: var(--glass-a); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(0,0,0,.25); }
+.switchline { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: .95rem; }
+.switch { width: 51px; height: 31px; border-radius: 99px; background: var(--track); position: relative; flex: none; }
+.switch i { position: absolute; top: 2px; right: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.switch.on { background: var(--accent); }
+.switch.on i { right: 22px; }
+.ring-row { display: flex; align-items: center; gap: 18px; }
+.ring-row .n { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ring-row small { color: var(--muted); font-size: .82rem; display: block; }
+.toast { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: .9rem; }
+.toast b { color: var(--accent); font-weight: 800; }
+.tabbar-wrap { padding: 14px 0 4px; display: grid; place-items: center; }
+.tabbar { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 380px; height: 70px; padding: 0 12px; border-radius: 99px; background: linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,255,255,.5)); border: 1px solid var(--glass-edge); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: var(--glass-shadow); }
+:root[data-theme="dark"] .tabbar { background: linear-gradient(160deg, rgba(20,26,21,.86), rgba(12,16,13,.7)); }
+.tabbar .t { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+.tabbar .t.on { background: var(--glass-a); color: var(--ink); box-shadow: 0 4px 12px -4px rgba(0,0,0,.25); border: 1px solid var(--glass-edge); }
+.tabbar .fab { width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; box-shadow: 0 12px 24px -10px rgba(20,160,150,.9); }
+.tabbar .fab .i { width: 26px; height: 26px; stroke-width: 2.2; }
+.ring { width: 76px; height: 76px; flex: none; }
 
 /* screens */
-.screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.screens figure { display: grid; gap: 10px; }
-.screens img { width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--edge); box-shadow: 0 30px 50px -30px rgba(0,0,0,.45); display: block; }
-.screens figcaption { font-size: .82rem; color: var(--muted); text-align: center; }
+.screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: start; }
+.phone { border-radius: 42px; padding: 9px; background: #141813; box-shadow: 0 30px 60px -28px rgba(20,40,30,.55), inset 0 0 0 1px rgba(255,255,255,.12); }
+.phone img { width: 100%; display: block; border-radius: 34px; }
+.screens figcaption { margin-top: 14px; text-align: center; font-size: .86rem; color: var(--muted); font-weight: 600; }
 
-/* rules */
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.rules div { padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--edge); }
-.rules b { display: block; font-size: .95rem; margin-bottom: 4px; }
-.rules p { font-size: .85rem; color: var(--muted); }
-.tokens { width: 100%; border-collapse: collapse; font-size: .85rem; }
-.tokens td, .tokens th { padding: 10px 8px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; }
-.tokens th { color: var(--muted); font-weight: 600; font-size: .78rem; }
-.foot { margin-top: 48px; color: var(--muted); font-size: .8rem; text-align: center; }
+/* principles */
+.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.principles div { padding: 22px; }
+.principles b { display: block; font-size: 1.02rem; margin-bottom: 6px; }
+.principles p { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+.num { width: 34px; height: 34px; border-radius: 50%; background: rgba(45,226,208,.22); color: var(--accent-ink); display: grid; place-items: center; font-weight: 900; font-size: .9rem; margin-bottom: 14px; }
 
-@media (max-width: 860px) {
-  .hero, .type { grid-template-columns: 1fr; }
+.foot { margin-top: 56px; text-align: center; color: var(--muted); font-size: .82rem; }
+
+@page { size: 1200px 1600px; margin: 0; }
+
+
+@media (max-width: 900px) {
+  .colors { grid-template-columns: repeat(3, 1fr); }
   .screens { grid-template-columns: repeat(2, 1fr); }
+  .principles { grid-template-columns: repeat(2, 1fr); }
+  .comp { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) {
-  .screens { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
-  .stats b { font-size: 1.25rem; }
+@media (max-width: 560px) {
+  .wrap { padding: 24px 16px 56px; }
+  .hero { grid-template-columns: 1fr; text-align: start; }
+  h1 { font-size: 2.4rem; }
+  .colors { grid-template-columns: repeat(2, 1fr); }
+  .screens, .principles { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
+}
+@media print {
+  html, body { width: 1200px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bgfx { display: none; }
+  *, *::before, *::after { box-shadow: none !important; filter: none !important; text-shadow: none !important; }
+  .app-ico { background: #2de2d0 !important; }
+  .glass, .swatch, .pill-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(255,255,255,.82) !important; }
+  :root:not([data-theme="dark"]) body { background: #e6ebe5; }
+  .colors { grid-template-columns: repeat(5, 1fr); }
+  .screens { grid-template-columns: repeat(4, 1fr); }
+  .principles { grid-template-columns: repeat(4, 1fr); }
+  .comp { grid-template-columns: 1fr 1fr; }
+  .wrap { max-width: 1120px; padding-top: 24px; padding-bottom: 24px; }
+  section, .hero, .top, .foot, .screens figure, .glass, .swatch, .principles > div { break-inside: avoid; page-break-inside: avoid; }
+  section { margin-top: 36px; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="toggle"><button id="flip" type="button" aria-label="تغییر حالت روز و شب">حالت شب</button></div>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19H4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 6h14v14H5zM5 10.5h14M9 4v4M15 4v4"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M19 8a8 8 0 0 0-14.5 2M5 16a8 8 0 0 0 14.5-2M19 4v4h-4M5 20v-4h4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 11h16M7 15h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5 10 17l8.5-9.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 19.5h18"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3 3-4.8 6-4.8s5.4 1.8 6 4.8M15.5 5.6a3 3 0 0 1 0 5.8M18 14.8c1.8.7 3 2.4 3 4.7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9.5 16a4 4 0 0 1 5 0M12 19.5h.01"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 11.5H6zM9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+</svg>
 
-  <header class="hero">
-    <div class="glass" style="padding:30px">
-      <p class="mono">Design system · v1.0</p>
-      <h1 style="margin-top:10px">سرِ وقت</h1>
-      <p class="sub">هزینهٔ ماه، قسط‌ها، اشتراک‌ها و تمدیدها؛ همه در یک نگاه، با یادآوری سررسید.</p>
-      <div class="chips">
-        <span class="chip-sw"><i style="background:#2de2d0"></i>فیروزهٔ اصلی</span>
-        <span class="chip-sw"><i style="background:#03201d"></i>متن روی فیروزه</span>
-        <span class="chip-sw"><i style="background:#dfe4de"></i>پس‌زمینهٔ روز</span>
-        <span class="chip-sw"><i style="background:#0d100e"></i>پس‌زمینهٔ شب</span>
-      </div>
+<div class="bgfx" aria-hidden="true">
+  <div class="blob" style="width:520px;height:520px;left:-120px;top:-80px;background:var(--blob1)"></div>
+  <div class="blob" style="width:460px;height:460px;right:-100px;top:420px;background:var(--blob2)"></div>
+  <div class="blob" style="width:380px;height:380px;left:20%;top:1180px;background:var(--blob1)"></div>
+  <div class="blob" style="width:420px;height:420px;right:4%;top:2200px;background:var(--blob3)"></div>
+</div>
+
+<main class="wrap" id="sheet">
+
+  <div class="top">
+    <span class="meta">سیستم طراحی · نسخهٔ ۱٫۱</span>
+    <button class="pill-btn" id="flip" type="button" aria-label="تغییر حالت روز و شب">حالت شب</button>
+  </div>
+
+  <header class="glass hero">
+    <div class="app-ico" aria-hidden="true">
+      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="25" fill="none" stroke="#03201d" stroke-width="7"/><path d="M37 49l8 8 15-17" fill="none" stroke="#03201d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div class="stats">
-      <div><b>۴</b><span>بخش اصلی</span></div>
-      <div><b>۲</b><span>حالت روز و شب</span></div>
-      <div><b>۴۴</b><span>پیکسل حداقل اندازهٔ لمس</span></div>
-      <div><b>۴٫۵:۱</b><span>حداقل کنتراست متن</span></div>
+    <div>
+      <p class="eyebrow">Design system</p>
+      <h1>سرِ وقت</h1>
+      <p class="lede">یک نگاه به هزینهٔ ماه، قسط‌ها، اشتراک‌ها و تمدیدها، با یادآوری به‌موقع. سبک iOS، شیشه‌ای و آرام.</p>
     </div>
   </header>
 
   <section>
-    <h2>رنگ‌ها</h2>
-    <p class="lead">هر رنگ یک نقش دارد. رنگ فیروزه فقط برای دکمه‌های فعال و نشانه‌های مهم است.</p>
-    <div class="swatches">
-      <div class="sw"><div class="c" style="background:#2de2d0;color:#03201d">accent</div><div class="t"><b>فیروزهٔ اصلی</b><small class="mono">#2de2d0 · روز</small><br><small class="mono">#5ff0e0 · شب</small><br><small>دکمه‌ها، بخش فعال منو، +</small></div></div>
-      <div class="sw"><div class="c" style="background:#0c6e66;color:#fff">ink-accent</div><div class="t"><b>فیروزهٔ متنی</b><small class="mono">#0c6e66 · روز</small><br><small class="mono">#7ff5e8 · شب</small><br><small>لینک‌ها و عنوان‌های رنگی</small></div></div>
-      <div class="sw"><div class="c" style="background:#141813;color:#f1f5ef">ink</div><div class="t"><b>متن اصلی</b><small class="mono">#141813 · روز</small><br><small class="mono">#f1f5ef · شب</small><br><small>همهٔ متن‌های اصلی</small></div></div>
-      <div class="sw"><div class="c" style="background:#434b43;color:#fff">muted</div><div class="t"><b>متن کمکی</b><small class="mono">#434b43 · روز</small><br><small class="mono">#b9c2b8 · شب</small><br><small>برچسب‌ها و توضیح‌ها</small></div></div>
-      <div class="sw"><div class="c" style="background:#b8491c;color:#fff">bill</div><div class="t"><b>قبض و شارژ</b><small class="mono">#b8491c · روز</small><br><small class="mono">#ff8c5f · شب</small><br><small>نشانهٔ دسته‌بندی قبض</small></div></div>
-      <div class="sw"><div class="c" style="background:#9c3a0e;color:#fff">warn</div><div class="t"><b>هشدار و عقب‌افتاده</b><small class="mono">#9c3a0e · روز</small><br><small class="mono">#ffab80 · شب</small><br><small>سررسید گذشته، خطا</small></div></div>
-    </div>
-    <div class="pairs">
-      <div style="background:#2de2d0;color:#03201d">متن روی فیروزه <small>۱۰٫۵:۱</small></div>
-      <div style="background:#dfe4de;color:#0c6e66">فیروزهٔ متنی روز <small>۴٫۷:۱</small></div>
-      <div style="background:#dfe4de;color:#141813">متن اصلی روز <small>۱۳٫۹:۱</small></div>
-      <div style="background:#0d100e;color:#7ff5e8">فیروزهٔ متنی شب <small>۱۴٫۷:۱</small></div>
-      <div style="background:#0d100e;color:#f1f5ef">متن اصلی شب <small>۱۷٫۳:۱</small></div>
+    <div class="sec-head"><h2>رنگ‌ها</h2><p>پنج رنگ کافی است. فیروزه فقط برای عمل و وضعیت فعال.</p></div>
+    <div class="colors">
+      <div class="swatch"><div class="chip" style="background:#2de2d0"></div><b>فیروزه</b><small>#2de2d0 · روز<br>#5ff0e0 · شب</small><p class="use">دکمه‌های اصلی، +، وضعیت فعال</p></div>
+      <div class="swatch"><div class="chip" style="background:#141813"></div><b>متن اصلی</b><small>#141813 · روز<br>#f1f5ef · شب</small><p class="use">عنوان و متن اصلی</p></div>
+      <div class="swatch"><div class="chip" style="background:#5a635b"></div><b>متن کمکی</b><small>#5a635b · روز<br>#aab3a9 · شب</small><p class="use">برچسب و توضیح</p></div>
+      <div class="swatch"><div class="chip" style="background:#b8491c"></div><b>قبض و شارژ</b><small>#b8491c · روز<br>#ff8c5f · شب</small><p class="use">دستهٔ قبض‌ها</p></div>
+      <div class="swatch"><div class="chip" style="background:#9c3a0e"></div><b>عقب‌افتاده</b><small>#9c3a0e · روز<br>#ffab80 · شب</small><p class="use">سررسید گذشته و خطا</p></div>
     </div>
   </section>
 
   <section>
-    <h2>تایپ</h2>
-    <p class="lead">یک خانواده فونت برای همه‌چیز: Vazirmatn (مجوز SIL OFL). اعداد فارسی و رقم‌گذاری با ویرگول.</p>
-    <div class="type">
-      <div class="glass">
-        <p class="specimen">آ ب ۱۲۳٬۴۵۶</p>
-        <div class="weights">
-          <div><span style="font-weight:400">Regular ۴۰۰ · متن</span><span class="mono">400</span></div>
-          <div><span style="font-weight:500">Medium ۵۰۰ · برچسب</span><span class="mono">500</span></div>
-          <div><span style="font-weight:600">SemiBold ۶۰۰ · دکمه</span><span class="mono">600</span></div>
-          <div><span style="font-weight:700">Bold ۷۰۰ · عنوان کوچک</span><span class="mono">700</span></div>
-          <div><span style="font-weight:900">Black ۹۰۰ · مبلغ و عنوان اصلی</span><span class="mono">900</span></div>
-        </div>
-      </div>
-      <div class="glass scale">
-        <div><span style="font-size:1.55rem;font-weight:900">این ماهِ تو</span><span class="mono">1.55rem · 900</span></div>
-        <div><span style="font-size:1.25rem;font-weight:900">یادآوری‌ها</span><span class="mono">1.25rem · 900</span></div>
-        <div><span style="font-size:1rem;font-weight:700">صندوق خانوادگی</span><span class="mono">1rem · 700</span></div>
-        <div><span style="font-size:.9rem;font-weight:600">پرداخت شد · ۲۰ آذر</span><span class="mono">.9rem · 600</span></div>
-        <div><span style="font-size:.75rem;color:var(--muted)">تومان · قسط ۱۴ از ۲۰</span><span class="mono">.75rem · 400 (کف اندازه)</span></div>
-      </div>
+    <div class="sec-head"><h2>تایپ</h2><p>Vazirmatn با مجوز SIL OFL. مقیاس مشابه iOS.</p></div>
+    <div class="glass type">
+      <div class="trow"><span class="t-large">این ماهِ تو</span><span class="spec">Large Title · 34 · 900</span></div>
+      <div class="trow"><span class="t-title">یادآوری‌ها</span><span class="spec">Title · 22 · 800</span></div>
+      <div class="trow"><span class="t-head">صندوق خانوادگی</span><span class="spec">Headline · 17 · 700</span></div>
+      <div class="trow"><span class="t-body">پرداخت شد · ۲۰ آذر</span><span class="spec">Body · 15 · 500</span></div>
+      <div class="trow"><span class="t-cap">قسط ۱۴ از ۲۰ · یادآوری یک روز قبل</span><span class="spec">Caption · 12 · 500</span></div>
+      <div class="trow"><span class="digits">۳۲٬۲۰۹٬۰۰۰ تومان</span><span class="spec">ارقام فارسی · ویرگول سه‌رقمی</span></div>
     </div>
   </section>
 
   <section>
-    <h2>اجزا</h2>
-    <p class="lead">همهٔ دکمه‌ها حداقل ۴۴ پیکسل لمس دارند. آیکن‌ها SVG خطی هستند؛ از ایموجی استفاده نمی‌شود.</p>
+    <div class="sec-head"><h2>اجزا</h2><p>همهٔ هدف‌های لمسی حداقل ۴۴ پیکسل.</p></div>
     <div class="comp">
-      <div>
+      <div class="glass list">
+        <div class="lrow"><span class="ico"><svg class="i"><use href="#i-bank"/></svg></span><div class="txt"><b>وام مسکن</b><small>۳۱ از ۱۴۴ قسط · ۲۲ آذر</small></div><span class="val">۸٬۴۵۰٬۰۰۰</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+        <div class="lrow"><span class="ico bill"><svg class="i"><use href="#i-home"/></svg></span><div class="txt"><b>شارژ ساختمان</b><small>۲۴ آذر · ۲ روز دیگر</small></div><span class="val">۹۵۰٬۰۰۰</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+        <div class="lrow"><span class="ico sub"><svg class="i"><use href="#i-wifi"/></svg></span><div class="txt"><b>اینترنت خانه</b><small>۲۰ آذر · ماهانه</small></div><span class="val">۴۵۹٬۰۰۰</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+      </div>
+
+      <div class="glass card-pad">
         <h3>دکمه‌ها</h3>
-        <div class="row"><button class="btn primary" type="button">+ ذخیره</button><button class="btn" type="button">لغو</button></div>
-        <div class="row"><button class="btn danger" type="button">حذف</button><button class="btn sm primary" type="button">شروع با اطلاعات خودم</button></div>
+        <div class="btns">
+          <button class="btn fill" type="button">ذخیره</button>
+          <button class="btn tint" type="button">افزودن قسط</button>
+          <button class="btn plain" type="button">لغو</button>
+          <button class="btn danger" type="button">حذف</button>
+        </div>
+        <h3>انتخاب</h3>
+        <div class="seg"><span class="on">روز</span><span>شب</span><span>خودکار</span></div>
+        <div class="switchline"><span>یادآوری یک روز قبل</span><span class="switch on" aria-hidden="true"><i></i></span></div>
       </div>
-      <div>
-        <h3>برچسب و انتخاب</h3>
-        <div class="row"><button class="tag" aria-pressed="true" type="button">همه</button><button class="tag" aria-pressed="false" type="button">وام بانکی</button><button class="tag" aria-pressed="false" type="button">خودرو</button></div>
-        <div class="seg" role="group" style="margin-top:6px"><button aria-pressed="true" type="button">روز</button><button aria-pressed="false" type="button">شب</button><button aria-pressed="false" type="button">خودکار</button></div>
+
+      <div class="glass card-pad">
+        <h3>پیشرفت و پرداخت</h3>
+        <div class="ring-row">
+          <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--track)" stroke-width="9"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="93 251" transform="rotate(-90 48 48)"/></svg>
+          <div><span class="n">۳۷٪</span><small>از کل قسط‌های ماه پرداخت شده</small></div>
+        </div>
+        <div class="toast"><span>پرداخت «لپ‌تاپ» ثبت شد</span><b>برگردان</b></div>
       </div>
-      <div>
-        <h3>پرداخت و پیشرفت</h3>
-        <div class="row"><button class="pay" type="button" aria-label="پرداخت نشده"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12.5 10 17l8.5-9.5"/></svg></button><button class="pay done" type="button" aria-label="پرداخت شده"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12.5 10 17l8.5-9.5"/></svg></button></div>
-        <div class="bar"><i></i></div>
-        <div class="toast-demo"><span>پرداخت «لپ‌تاپ» ثبت شد</span><b>برگردان</b></div>
-      </div>
-      <div>
-        <h3>کارت شیشه‌ای</h3>
-        <div class="card-demo"><span class="k">هزینهٔ آذر</span><span class="v">۳۲٬۲۰۹٬۰۰۰ تومان</span><div class="bar"><i style="width:37%"></i></div></div>
-      </div>
-      <div>
-        <h3>فرم</h3>
-        <label class="field"><span>مبلغ (تومان)</span><input value="۳٬۲۵۰٬۰۰۰" inputmode="numeric"></label>
-      </div>
-      <div>
-        <h3>منوی پایین (موبایل)</h3>
-        <div class="dock-demo" aria-hidden="true">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14v14H5zM5 10.5h14"/></svg></i>
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16v11H4zM4 11h16"/></svg></i>
-          <i class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8a8 8 0 0 0-14.5 2M5 16a8 8 0 0 0 14.5-2"/></svg></i>
-          <i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11.5 12 5l8 6.5V19H4z"/></svg></i>
+
+      <div class="glass card-pad">
+        <h3>نوار پایین (موبایل)</h3>
+        <div class="tabbar-wrap">
+          <div class="tabbar" aria-hidden="true">
+            <span class="t"><svg class="i"><use href="#i-home"/></svg></span>
+            <span class="t"><svg class="i"><use href="#i-card"/></svg></span>
+            <span class="fab"><svg class="i"><use href="#i-plus"/></svg></span>
+            <span class="t on"><svg class="i"><use href="#i-loop"/></svg></span>
+            <span class="t"><svg class="i"><use href="#i-cal"/></svg></span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>نمونه صفحه‌ها</h2>
-    <p class="lead">چهار صفحهٔ اصلی در حالت روز و شب، در اندازهٔ گوشی.</p>
+    <div class="sec-head"><h2>صفحه‌ها</h2><p>چهار صفحهٔ اصلی در حالت روز و شب، در اندازهٔ گوشی.</p></div>
     <div class="screens">
-      <figure><img src="design/screen-home-light.jpg" alt="صفحهٔ خانه در حالت روز" loading="lazy"><figcaption>خانه · روز</figcaption></figure>
-      <figure><img src="design/screen-loans-dark.jpg" alt="صفحهٔ قسط‌ها در حالت شب" loading="lazy"><figcaption>قسط‌ها · شب</figcaption></figure>
-      <figure><img src="design/screen-calendar-light.jpg" alt="تقویم شمسی در حالت روز" loading="lazy"><figcaption>تقویم · روز</figcaption></figure>
-      <figure><img src="design/screen-renew-dark.jpg" alt="صفحهٔ تمدیدها در حالت شب" loading="lazy"><figcaption>تمدیدها · شب</figcaption></figure>
+      <figure><div class="phone"><img src="design/screen-home-light.jpg" alt="صفحهٔ خانه در حالت روز" loading="lazy"></div><figcaption>خانه · روز</figcaption></figure>
+      <figure><div class="phone"><img src="design/screen-loans-dark.jpg" alt="صفحهٔ قسط‌ها در حالت شب" loading="lazy"></div><figcaption>قسط‌ها · شب</figcaption></figure>
+      <figure><div class="phone"><img src="design/screen-calendar-light.jpg" alt="تقویم شمسی در حالت روز" loading="lazy"></div><figcaption>تقویم · روز</figcaption></figure>
+      <figure><div class="phone"><img src="design/screen-renew-dark.jpg" alt="صفحهٔ تمدیدها در حالت شب" loading="lazy"></div><figcaption>تمدیدها · شب</figcaption></figure>
     </div>
   </section>
 
   <section>
-    <h2>قواعد</h2>
-    <p class="lead">این قواعد را هر تغییر تازه باید رعایت کند.</p>
-    <div class="rules">
-      <div><b>شیشه در روز و شب</b><p>کارت‌ها و منو با شفافیت، تار شدن پس‌زمینه و لبهٔ روشن. پس‌زمینهٔ موج‌دار زیر شیشه باید همیشه دیده شود.</p></div>
-      <div><b>راست‌به‌چپ و فارسی</b><p>lang="fa" و dir="rtl". اعداد فارسی، ویرگول سه‌رقمی، و «تومان» بعد از مبلغ. تاریخ شمسی.</p></div>
-      <div><b>لمس و دسترسی‌پذیری</b><p>حداقل ۴۴ پیکسل برای هر هدف لمسی. متن روی زمینه حداقل ۴٫۵:۱. فوکوس قابل دیدن با حلقهٔ فیروزه. هر دکمهٔ بدون متن برچسب دارد.</p></div>
-      <div><b>حرکت</b><p>۲۰۰ تا ۴۰۰ میلی‌ثانیه. با prefers-reduced-motion همهٔ انیمیشن‌ها خاموش می‌شوند.</p></div>
-      <div><b>رنگ به‌تنهایی معنا نمی‌دهد</b><p>سررسید گذشته با متن و رنگ هشدار نشان داده می‌شود. نقطه‌های تقویم هم برچسب کمکی دارند.</p></div>
-      <div><b>نقش داده‌ها</b><p>اطلاعات فقط روی دستگاه کاربر در localStorage ذخیره می‌شود. هیچ داده‌ای به سرور فرستاده نمی‌شود.</p></div>
+    <div class="sec-head"><h2>اصول</h2><p>هر تغییر تازه باید این چهار اصل را داشته باشد.</p></div>
+    <div class="principles">
+      <div class="glass"><span class="num">۱</span><b>شیشه با دلیل</b><p>شیشه فقط روی کارت‌ها و نوار پایین است، تا محتوا خوانا بماند و پس‌زمینه دیده شود.</p></div>
+      <div class="glass"><span class="num">۲</span><b>یک نگاه، یک کار</b><p>هر صفحه یک پرسش را جواب می‌دهد: چقدر باید بدهم و کِی؟</p></div>
+      <div class="glass"><span class="num">۳</span><b>لمس راحت</b><p>حداقل ۴۴ پیکسل برای هر هدف لمسی، و دکمه‌های اصلی در دسترس شست.</p></div>
+      <div class="glass"><span class="num">۴</span><b>فارسی بی‌نقص</b><p>راست‌به‌چپ، ارقام فارسی، «تومان» بعد از مبلغ، تاریخ شمسی و کنتراست حداقل ۴٫۵:۱.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>توکن‌ها</h2>
-    <p class="lead">نام متغیرهای CSS در styles.css و design-tokens.json یکی است.</p>
-    <div class="glass" style="padding:10px 18px">
-      <table class="tokens">
-        <tr><th>توکن</th><th>روز</th><th>شب</th><th>کاربرد</th></tr>
-        <tr><td class="mono">--bg</td><td class="mono">#dfe4de</td><td class="mono">#0d100e</td><td>پس‌زمینه</td></tr>
-        <tr><td class="mono">--ink</td><td class="mono">#141813</td><td class="mono">#f1f5ef</td><td>متن اصلی</td></tr>
-        <tr><td class="mono">--muted</td><td class="mono">#434b43</td><td class="mono">#b9c2b8</td><td>متن کمکی</td></tr>
-        <tr><td class="mono">--accent</td><td class="mono">#2de2d0</td><td class="mono">#5ff0e0</td><td>دکمه و نشانهٔ فعال</td></tr>
-        <tr><td class="mono">--on-accent</td><td class="mono">#03201d</td><td class="mono">#03201d</td><td>متن روی فیروزه</td></tr>
-        <tr><td class="mono">--accent-ink</td><td class="mono">#0c6e66</td><td class="mono">#7ff5e8</td><td>فیروزهٔ متنی</td></tr>
-        <tr><td class="mono">--bill</td><td class="mono">#b8491c</td><td class="mono">#ff8c5f</td><td>دستهٔ قبض و شارژ</td></tr>
-        <tr><td class="mono">--warn</td><td class="mono">#9c3a0e</td><td class="mono">#ffab80</td><td>عقب‌افتاده و خطا</td></tr>
-        <tr><td class="mono">--card / --glass</td><td colspan="2" class="mono">گرادیان شیشه · rgba(255,255,255,…)</td><td>کارت و منو</td></tr>
-        <tr><td class="mono">radius</td><td colspan="2">۱۶ · ۱۸ · ۲۲ · ۲۶ · ۳۰ و قرص ۹۹</td><td>گردی گوشه‌ها</td></tr>
-        <tr><td class="mono">spacing</td><td colspan="2">۴ · ۸ · ۱۰ · ۱۲ · ۱۶ · ۲۰ · ۲۴</td><td>فاصله‌ها</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <p class="foot">سرِ وقت · سیستم طراحی v1.0 · فونت Vazirmatn با مجوز SIL OFL</p>
-</div>
+  <p class="foot">سرِ وقت · سیستم طراحی ۱٫۱ · فونت Vazirmatn (SIL OFL) · داده‌ها فقط روی دستگاه کاربر</p>
+</main>
 
 <script>
 (function () {
   var root = document.documentElement, btn = document.getElementById('flip');
-  var dark = matchMedia('(prefers-color-scheme: dark)').matches;
   function paint() { btn.textContent = root.dataset.theme === 'dark' ? 'حالت روز' : 'حالت شب'; }
-  root.dataset.theme = dark ? 'dark' : 'light';
+  root.dataset.theme = 'light';
   paint();
   btn.addEventListener('click', function () {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
