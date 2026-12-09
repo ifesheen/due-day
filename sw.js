@@ -1,5 +1,5 @@
 // Network first, cache as offline fallback.
-const CACHE = 'sarevaght-v4';
+const CACHE = 'sarevaght-v5';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'icon.svg', 'bg-day.jpg', 'bg-night.jpg', 'icon-180.png', 'icon-192.png', 'manifest.webmanifest',
   ...['Regular', 'Medium', 'SemiBold', 'Bold', 'Black'].map((w) => `fonts/Vazirmatn-${w}.ttf`)];
 

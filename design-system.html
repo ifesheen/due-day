@@ -46,8 +46,14 @@ body { font-family: Vazirmatn, system-ui, sans-serif; color: var(--ink); backgro
 
 /* hero */
 .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-top: 28px; padding: 32px; }
-.app-ico { width: 112px; height: 112px; border-radius: 26px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 18px 34px -14px rgba(20,160,150,.6), inset 0 1px 0 rgba(255,255,255,.5); }
-.app-ico svg { width: 60px; height: 60px; }
+.app-ico { width: 112px; height: 112px; border-radius: 28px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 18px 34px -14px rgba(20,160,150,.6), inset 0 1px 0 rgba(255,255,255,.5); }
+.app-ico svg { width: 64px; height: 64px; }
+.logo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.logo-tile { border-radius: 24px; padding: 26px 18px; display: grid; place-items: center; gap: 12px; text-align: center; }
+.logo-tile small { font-size: .8rem; color: var(--muted); }
+.logo-tile.lock { display: flex; align-items: center; gap: 12px; }
+.logo-tile.lock b { font-size: 1.7rem; font-weight: 900; }
+.logo-mark { width: 72px; height: 72px; }
 .eyebrow { font-size: .82rem; font-weight: 700; color: var(--accent-ink); letter-spacing: 0; }
 h1 { font-size: 3.1rem; font-weight: 900; line-height: 1.25; margin-top: 2px; }
 .lede { color: var(--muted); font-size: 1.02rem; margin-top: 6px; max-width: 560px; }
@@ -196,13 +202,13 @@ h2 { font-size: 1.6rem; font-weight: 900; }
 <main class="wrap" id="sheet">
 
   <div class="top">
-    <span class="meta">سیستم طراحی · نسخهٔ ۱٫۱</span>
+    <span class="meta">سیستم طراحی · نسخهٔ ۱٫۲</span>
     <button class="pill-btn" id="flip" type="button" aria-label="تغییر حالت روز و شب">حالت شب</button>
   </div>
 
   <header class="glass hero">
     <div class="app-ico" aria-hidden="true">
-      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="25" fill="none" stroke="#03201d" stroke-width="7"/><path d="M37 49l8 8 15-17" fill="none" stroke="#03201d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 96 96"><path d="M68 34A28 28 0 1 0 72 56" fill="none" stroke="#141813" stroke-width="9" stroke-linecap="round"/><circle cx="72" cy="56" r="7" fill="#141813"/></svg>
     </div>
     <div>
       <p class="eyebrow">Design system</p>
@@ -210,6 +216,15 @@ h2 { font-size: 1.6rem; font-weight: 900; }
       <p class="lede">یک نگاه به هزینهٔ ماه، قسط‌ها، اشتراک‌ها و تمدیدها، با یادآوری به‌موقع. سبک iOS، شیشه‌ای و آرام.</p>
     </div>
   </header>
+
+  <section>
+    <div class="sec-head"><h2>لوگو</h2><p>قوس زمان با نقطهٔ حرکت. حداقل اندازه ۲۴ پیکسل و فضای خالی برابر یک‌چهارم نشان.</p></div>
+    <div class="logo-row">
+      <div class="glass logo-tile lock"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#2de2d0"/><path d="M68 34A28 28 0 1 0 72 56" fill="none" stroke="#141813" stroke-width="9" stroke-linecap="round"/><circle cx="72" cy="56" r="7" fill="#141813"/></svg><b>سرِ وقت</b></div>
+      <div class="glass logo-tile"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#141813"/><path d="M68 34A28 28 0 1 0 72 56" fill="none" stroke="#2de2d0" stroke-width="9" stroke-linecap="round"/><circle cx="72" cy="56" r="7" fill="#2de2d0"/></svg><small>روی زمینهٔ تیره</small></div>
+      <div class="glass logo-tile"><svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#03201d"/><path d="M68 34A28 28 0 1 0 72 56" fill="none" stroke="#2de2d0" stroke-width="9" stroke-linecap="round"/><circle cx="72" cy="56" r="7" fill="#2de2d0"/></svg><small>نسخهٔ تک‌رنگ روی فیروزه</small></div>
+    </div>
+  </section>
 
   <section>
     <div class="sec-head"><h2>رنگ‌ها</h2><p>پنج رنگ کافی است. فیروزه فقط برای عمل و وضعیت فعال.</p></div>
