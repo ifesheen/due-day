@@ -14,7 +14,7 @@
   --mark: #0f8f85;          /* rings, bars, focus */
   --loan: #0f8f85;
   --sub: #4c554e;
-  --bill: #d4582a;
+  --bill: #b8491c;
   --warn: #9c3a0e;
   --card: linear-gradient(150deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .34));
   --glass: rgba(255, 255, 255, .48);
@@ -349,7 +349,7 @@ dialog .toast { top: 12px; bottom: auto; }
 
 /* day / night switch */
 .daynight { display: flex; padding: 3px; border-radius: 18px; }
-.daynight button { width: 40px; height: 38px; border-radius: 15px; display: grid; place-items: center; color: var(--muted); transition: background .2s, color .2s; }
+.daynight button { width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; color: var(--muted); transition: background .2s, color .2s; }
 .daynight button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
 .sample-note { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 8px 16px; border-radius: 18px; font-size: .82rem; color: var(--ink); }

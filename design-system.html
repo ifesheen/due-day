@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سرِ وقت · سیستم طراحی</title>
+<meta name="description" content="سیستم طراحی کوچک اپ سرِ وقت: رنگ، تایپ، اجزا، قواعد و نمونه صفحه">
+<style>
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Bold.ttf); font-weight: 700; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Black.ttf); font-weight: 900; font-display: swap; }
+
+:root {
+  --bg: #dfe4de; --ink: #141813; --muted: #434b43;
+  --accent: #2de2d0; --on-accent: #03201d; --accent-ink: #0c6e66; --mark: #0f8f85;
+  --sub: #4c554e; --bill: #b8491c; --warn: #9c3a0e; --dock: #1c231e;
+  --card: linear-gradient(150deg, rgba(255,255,255,.66), rgba(255,255,255,.34));
+  --edge: rgba(255,255,255,.85); --line: rgba(20,30,20,.1); --track: rgba(20,30,20,.08);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 22px 44px -26px rgba(30,48,28,.42);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d100e; --ink: #f1f5ef; --muted: #b9c2b8;
+  --accent: #5ff0e0; --on-accent: #03201d; --accent-ink: #7ff5e8; --mark: #2de2d0;
+  --sub: #c5cec6; --bill: #ff8c5f; --warn: #ffab80; --dock: #0a0d0b;
+  --card: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+  --edge: rgba(255,255,255,.15); --line: rgba(255,255,255,.1); --track: rgba(255,255,255,.11);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 24px 48px -26px rgba(0,0,0,.85);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Vazirmatn, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100dvh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 88% 12%, #c4f23066, transparent 42%), radial-gradient(circle at 6% 60%, #2de2d02e, transparent 40%); }
+:root[data-theme="dark"] body::before { background: radial-gradient(circle at 88% 12%, #2de2d02a, transparent 42%), radial-gradient(circle at 6% 60%, #2de2d01f, transparent 40%); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 60px; }
+section { margin-top: 44px; }
+h2 { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+.lead { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+.glass { background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); border-radius: 26px; padding: 22px; }
+.mono { font-family: ui-monospace, Menlo, monospace; direction: ltr; unicode-bidi: isolate; font-size: .78rem; color: var(--muted); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: stretch; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 900; line-height: 1.2; }
+.hero .sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chip-sw { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: var(--card); border: 1px solid var(--edge); font-size: .8rem; }
+.chip-sw i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: block; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stats div { border-radius: 18px; padding: 14px; background: var(--track); }
+.stats b { display: block; font-size: 1.5rem; font-weight: 900; }
+.stats span { font-size: .8rem; color: var(--muted); }
+.toggle { display: flex; justify-content: flex-start; margin-bottom: 14px; }
+.toggle button { min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: .85rem; }
+
+/* colours */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.sw { border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); }
+.sw .c { height: 92px; display: flex; align-items: flex-end; padding: 10px; font-weight: 700; font-size: .82rem; }
+.sw .t { padding: 10px 12px 12px; }
+.sw .t b { display: block; font-size: .9rem; }
+.sw .t small { color: var(--muted); font-size: .74rem; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.pairs div { border-radius: 16px; padding: 12px 14px; font-size: .85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pairs small { font-weight: 500; opacity: .85; }
+
+/* type */
+.type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.specimen { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 900; line-height: 1.2; }
+.weights { display: grid; gap: 4px; margin-top: 12px; }
+.weights div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: 8px 0; }
+.scale { display: grid; gap: 0; }
+.scale div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding: 10px 0; }
+.scale div:first-child { border-top: 0; }
+
+/* components */
+.comp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.comp > div { display: grid; gap: 14px; align-content: start; }
+.comp h3 { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { min-height: 44px; padding: 0 20px; border-radius: 18px; font-weight: 700; font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--edge); background: var(--card); color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 12px 22px -14px #14a096; }
+.btn.danger { color: var(--warn); }
+.btn.sm { min-height: 40px; border-radius: 99px; padding: 0 16px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--edge); background: var(--card); font-weight: 600; font-size: .85rem; }
+.tag[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pay { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--track); background: var(--card); display: grid; place-items: center; color: var(--muted); }
+.pay.done { background: var(--mark); border-color: var(--mark); color: var(--bg); }
+.bar { height: 8px; border-radius: 8px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 62%; background: var(--accent); border-radius: 8px; }
+.card-demo { padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow); display: grid; gap: 10px; }
+.card-demo .k { font-size: .78rem; color: var(--muted); }
+.card-demo .v { font-size: 1.6rem; font-weight: 900; }
+.field { display: grid; gap: 6px; }
+.field span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.field input { min-height: 44px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); padding: 0 13px; font: inherit; color: var(--ink); text-align: right; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 18px; background: var(--track); }
+.seg button { min-height: 40px; border-radius: 14px; font-weight: 600; font-size: .86rem; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.dock-demo { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 5px; border-radius: 99px; background: var(--dock); color: #fff; border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+.dock-demo i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.75); }
+.dock-demo i.on { background: #fff; color: #141813; }
+.dock-demo i.add { width: 56px; height: 56px; background: var(--accent); color: var(--on-accent); }
+.dock-demo svg { width: 22px; height: 22px; }
+.toast-demo { border-radius: 18px; padding: 10px 16px; background: var(--card); border: 1px solid var(--edge); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .85rem; }
+.toast-demo b { color: var(--accent-ink); font-weight: 900; }
+
+/* screens */
+.screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.screens figure { display: grid; gap: 10px; }
+.screens img { width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--edge); box-shadow: 0 30px 50px -30px rgba(0,0,0,.45); display: block; }
+.screens figcaption { font-size: .82rem; color: var(--muted); text-align: center; }
+
+/* rules */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rules div { padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--edge); }
+.rules b { display: block; font-size: .95rem; margin-bottom: 4px; }
+.rules p { font-size: .85rem; color: var(--muted); }
+.tokens { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.tokens td, .tokens th { padding: 10px 8px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; }
+.tokens th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.foot { margin-top: 48px; color: var(--muted); font-size: .8rem; text-align: center; }
+
+@media (max-width: 860px) {
+  .hero, .type { grid-template-columns: 1fr; }
+  .screens { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .screens { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
+  .stats b { font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="toggle"><button id="flip" type="button" aria-label="تغییر حالت روز و شب">حالت شب</button></div>
+
+  <header class="hero">
+    <div class="glass" style="padding:30px">
+      <p class="mono">Design system · v1.0</p>
+      <h1 style="margin-top:10px">سرِ وقت</h1>
+      <p class="sub">هزینهٔ ماه، قسط‌ها، اشتراک‌ها و تمدیدها؛ همه در یک نگاه، با یادآوری سررسید.</p>
+      <div class="chips">
+        <span class="chip-sw"><i style="background:#2de2d0"></i>فیروزهٔ اصلی</span>
+        <span class="chip-sw"><i style="background:#03201d"></i>متن روی فیروزه</span>
+        <span class="chip-sw"><i style="background:#dfe4de"></i>پس‌زمینهٔ روز</span>
+        <span class="chip-sw"><i style="background:#0d100e"></i>پس‌زمینهٔ شب</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>۴</b><span>بخش اصلی</span></div>
+      <div><b>۲</b><span>حالت روز و شب</span></div>
+      <div><b>۴۴</b><span>پیکسل حداقل اندازهٔ لمس</span></div>
+      <div><b>۴٫۵:۱</b><span>حداقل کنتراست متن</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>رنگ‌ها</h2>
+    <p class="lead">هر رنگ یک نقش دارد. رنگ فیروزه فقط برای دکمه‌های فعال و نشانه‌های مهم است.</p>
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#2de2d0;color:#03201d">accent</div><div class="t"><b>فیروزهٔ اصلی</b><small class="mono">#2de2d0 · روز</small><br><small class="mono">#5ff0e0 · شب</small><br><small>دکمه‌ها، بخش فعال منو، +</small></div></div>
+      <div class="sw"><div class="c" style="background:#0c6e66;color:#fff">ink-accent</div><div class="t"><b>فیروزهٔ متنی</b><small class="mono">#0c6e66 · روز</small><br><small class="mono">#7ff5e8 · شب</small><br><small>لینک‌ها و عنوان‌های رنگی</small></div></div>
+      <div class="sw"><div class="c" style="background:#141813;color:#f1f5ef">ink</div><div class="t"><b>متن اصلی</b><small class="mono">#141813 · روز</small><br><small class="mono">#f1f5ef · شب</small><br><small>همهٔ متن‌های اصلی</small></div></div>
+      <div class="sw"><div class="c" style="background:#434b43;color:#fff">muted</div><div class="t"><b>متن کمکی</b><small class="mono">#434b43 · روز</small><br><small class="mono">#b9c2b8 · شب</small><br><small>برچسب‌ها و توضیح‌ها</small></div></div>
+      <div class="sw"><div class="c" style="background:#b8491c;color:#fff">bill</div><div class="t"><b>قبض و شارژ</b><small class="mono">#b8491c · روز</small><br><small class="mono">#ff8c5f · شب</small><br><small>نشانهٔ دسته‌بندی قبض</small></div></div>
+      <div class="sw"><div class="c" style="background:#9c3a0e;color:#fff">warn</div><div class="t"><b>هشدار و عقب‌افتاده</b><small class="mono">#9c3a0e · روز</small><br><small class="mono">#ffab80 · شب</small><br><small>سررسید گذشته، خطا</small></div></div>
+    </div>
+    <div class="pairs">
+      <div style="background:#2de2d0;color:#03201d">متن روی فیروزه <small>۱۰٫۵:۱</small></div>
+      <div style="background:#dfe4de;color:#0c6e66">فیروزهٔ متنی روز <small>۴٫۷:۱</small></div>
+      <div style="background:#dfe4de;color:#141813">متن اصلی روز <small>۱۳٫۹:۱</small></div>
+      <div style="background:#0d100e;color:#7ff5e8">فیروزهٔ متنی شب <small>۱۴٫۷:۱</small></div>
+      <div style="background:#0d100e;color:#f1f5ef">متن اصلی شب <small>۱۷٫۳:۱</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>تایپ</h2>
+    <p class="lead">یک خانواده فونت برای همه‌چیز: Vazirmatn (مجوز SIL OFL). اعداد فارسی و رقم‌گذاری با ویرگول.</p>
+    <div class="type">
+      <div class="glass">
+        <p class="specimen">آ ب ۱۲۳٬۴۵۶</p>
+        <div class="weights">
+          <div><span style="font-weight:400">Regular ۴۰۰ · متن</span><span class="mono">400</span></div>
+          <div><span style="font-weight:500">Medium ۵۰۰ · برچسب</span><span class="mono">500</span></div>
+          <div><span style="font-weight:600">SemiBold ۶۰۰ · دکمه</span><span class="mono">600</span></div>
+          <div><span style="font-weight:700">Bold ۷۰۰ · عنوان کوچک</span><span class="mono">700</span></div>
+          <div><span style="font-weight:900">Black ۹۰۰ · مبلغ و عنوان اصلی</span><span class="mono">900</span></div>
+        </div>
+      </div>
+      <div class="glass scale">
+        <div><span style="font-size:1.55rem;font-weight:900">این ماهِ تو</span><span class="mono">1.55rem · 900</span></div>
+        <div><span style="font-size:1.25rem;font-weight:900">یادآوری‌ها</span><span class="mono">1.25rem · 900</span></div>
+        <div><span style="font-size:1rem;font-weight:700">صندوق خانوادگی</span><span class="mono">1rem · 700</span></div>
+        <div><span style="font-size:.9rem;font-weight:600">پرداخت شد · ۲۰ آذر</span><span class="mono">.9rem · 600</span></div>
+        <div><span style="font-size:.75rem;color:var(--muted)">تومان · قسط ۱۴ از ۲۰</span><span class="mono">.75rem · 400 (کف اندازه)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اجزا</h2>
+    <p class="lead">همهٔ دکمه‌ها حداقل ۴۴ پیکسل لمس دارند. آیکن‌ها SVG خطی هستند؛ از ایموجی استفاده نمی‌شود.</p>
+    <div class="comp">
+      <div>
+        <h3>دکمه‌ها</h3>
+        <div class="row"><button class="btn primary" type="button">+ ذخیره</button><button class="btn" type="button">لغو</button></div>
+        <div class="row"><button class="btn danger" type="button">حذف</button><button class="btn sm primary" type="button">شروع با اطلاعات خودم</button></div>
+      </div>
+      <div>
+        <h3>برچسب و انتخاب</h3>
+        <div class="row"><button class="tag" aria-pressed="true" type="button">همه</button><button class="tag" aria-pressed="false" type="button">وام بانکی</button><button class="tag" aria-pressed="false" type="button">خودرو</button></div>
+        <div class="seg" role="group" style="margin-top:6px"><button aria-pressed="true" type="button">روز</button><button aria-pressed="false" type="button">شب</button><button aria-pressed="false" type="button">خودکار</button></div>
+      </div>
+      <div>
+        <h3>پرداخت و پیشرفت</h3>
+        <div class="row"><button class="pay" type="button" aria-label="پرداخت نشده"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12.5 10 17l8.5-9.5"/></svg></button><button class="pay done" type="button" aria-label="پرداخت شده"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12.5 10 17l8.5-9.5"/></svg></button></div>
+        <div class="bar"><i></i></div>
+        <div class="toast-demo"><span>پرداخت «لپ‌تاپ» ثبت شد</span><b>برگردان</b></div>
+      </div>
+      <div>
+        <h3>کارت شیشه‌ای</h3>
+        <div class="card-demo"><span class="k">هزینهٔ آذر</span><span class="v">۳۲٬۲۰۹٬۰۰۰ تومان</span><div class="bar"><i style="width:37%"></i></div></div>
+      </div>
+      <div>
+        <h3>فرم</h3>
+        <label class="field"><span>مبلغ (تومان)</span><input value="۳٬۲۵۰٬۰۰۰" inputmode="numeric"></label>
+      </div>
+      <div>
+        <h3>منوی پایین (موبایل)</h3>
+        <div class="dock-demo" aria-hidden="true">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14v14H5zM5 10.5h14"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16v11H4zM4 11h16"/></svg></i>
+          <i class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8a8 8 0 0 0-14.5 2M5 16a8 8 0 0 0 14.5-2"/></svg></i>
+          <i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11.5 12 5l8 6.5V19H4z"/></svg></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>نمونه صفحه‌ها</h2>
+    <p class="lead">چهار صفحهٔ اصلی در حالت روز و شب، در اندازهٔ گوشی.</p>
+    <div class="screens">
+      <figure><img src="design/screen-home-light.jpg" alt="صفحهٔ خانه در حالت روز" loading="lazy"><figcaption>خانه · روز</figcaption></figure>
+      <figure><img src="design/screen-loans-dark.jpg" alt="صفحهٔ قسط‌ها در حالت شب" loading="lazy"><figcaption>قسط‌ها · شب</figcaption></figure>
+      <figure><img src="design/screen-calendar-light.jpg" alt="تقویم شمسی در حالت روز" loading="lazy"><figcaption>تقویم · روز</figcaption></figure>
+      <figure><img src="design/screen-renew-dark.jpg" alt="صفحهٔ تمدیدها در حالت شب" loading="lazy"><figcaption>تمدیدها · شب</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>قواعد</h2>
+    <p class="lead">این قواعد را هر تغییر تازه باید رعایت کند.</p>
+    <div class="rules">
+      <div><b>شیشه در روز و شب</b><p>کارت‌ها و منو با شفافیت، تار شدن پس‌زمینه و لبهٔ روشن. پس‌زمینهٔ موج‌دار زیر شیشه باید همیشه دیده شود.</p></div>
+      <div><b>راست‌به‌چپ و فارسی</b><p>lang="fa" و dir="rtl". اعداد فارسی، ویرگول سه‌رقمی، و «تومان» بعد از مبلغ. تاریخ شمسی.</p></div>
+      <div><b>لمس و دسترسی‌پذیری</b><p>حداقل ۴۴ پیکسل برای هر هدف لمسی. متن روی زمینه حداقل ۴٫۵:۱. فوکوس قابل دیدن با حلقهٔ فیروزه. هر دکمهٔ بدون متن برچسب دارد.</p></div>
+      <div><b>حرکت</b><p>۲۰۰ تا ۴۰۰ میلی‌ثانیه. با prefers-reduced-motion همهٔ انیمیشن‌ها خاموش می‌شوند.</p></div>
+      <div><b>رنگ به‌تنهایی معنا نمی‌دهد</b><p>سررسید گذشته با متن و رنگ هشدار نشان داده می‌شود. نقطه‌های تقویم هم برچسب کمکی دارند.</p></div>
+      <div><b>نقش داده‌ها</b><p>اطلاعات فقط روی دستگاه کاربر در localStorage ذخیره می‌شود. هیچ داده‌ای به سرور فرستاده نمی‌شود.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>توکن‌ها</h2>
+    <p class="lead">نام متغیرهای CSS در styles.css و design-tokens.json یکی است.</p>
+    <div class="glass" style="padding:10px 18px">
+      <table class="tokens">
+        <tr><th>توکن</th><th>روز</th><th>شب</th><th>کاربرد</th></tr>
+        <tr><td class="mono">--bg</td><td class="mono">#dfe4de</td><td class="mono">#0d100e</td><td>پس‌زمینه</td></tr>
+        <tr><td class="mono">--ink</td><td class="mono">#141813</td><td class="mono">#f1f5ef</td><td>متن اصلی</td></tr>
+        <tr><td class="mono">--muted</td><td class="mono">#434b43</td><td class="mono">#b9c2b8</td><td>متن کمکی</td></tr>
+        <tr><td class="mono">--accent</td><td class="mono">#2de2d0</td><td class="mono">#5ff0e0</td><td>دکمه و نشانهٔ فعال</td></tr>
+        <tr><td class="mono">--on-accent</td><td class="mono">#03201d</td><td class="mono">#03201d</td><td>متن روی فیروزه</td></tr>
+        <tr><td class="mono">--accent-ink</td><td class="mono">#0c6e66</td><td class="mono">#7ff5e8</td><td>فیروزهٔ متنی</td></tr>
+        <tr><td class="mono">--bill</td><td class="mono">#b8491c</td><td class="mono">#ff8c5f</td><td>دستهٔ قبض و شارژ</td></tr>
+        <tr><td class="mono">--warn</td><td class="mono">#9c3a0e</td><td class="mono">#ffab80</td><td>عقب‌افتاده و خطا</td></tr>
+        <tr><td class="mono">--card / --glass</td><td colspan="2" class="mono">گرادیان شیشه · rgba(255,255,255,…)</td><td>کارت و منو</td></tr>
+        <tr><td class="mono">radius</td><td colspan="2">۱۶ · ۱۸ · ۲۲ · ۲۶ · ۳۰ و قرص ۹۹</td><td>گردی گوشه‌ها</td></tr>
+        <tr><td class="mono">spacing</td><td colspan="2">۴ · ۸ · ۱۰ · ۱۲ · ۱۶ · ۲۰ · ۲۴</td><td>فاصله‌ها</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">سرِ وقت · سیستم طراحی v1.0 · فونت Vazirmatn با مجوز SIL OFL</p>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('flip');
+  var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  function paint() { btn.textContent = root.dataset.theme === 'dark' ? 'حالت روز' : 'حالت شب'; }
+  root.dataset.theme = dark ? 'dark' : 'light';
+  paint();
+  btn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
