@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سرِ وقت</title>
+  <meta name="description" content="هزینهٔ ماهانه، قسط‌ها و تمدیدها در یک نگاه">
+  <meta name="theme-color" content="#f3f2f1">
+  <script>try{var t=(JSON.parse(localStorage.getItem('moed.v1'))||{}).theme;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="سرِ وقت">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="tabs glass" aria-label="بخش‌ها">
+      <div class="brand"><img src="icon.svg" alt="" width="36" height="36" style="border-radius:11px"><b>سرِ وقت</b></div>
+      <button data-tab="home"></button>
+      <button data-tab="loans"></button>
+      <button class="add" data-act="add" aria-label="مورد تازه"></button>
+      <button data-tab="renew"></button>
+      <button data-tab="calendar"></button>
+    </nav>
+
+    <main>
+      <header class="top">
+        <div>
+          <p class="today" id="today"></p>
+          <h1 id="title"></h1>
+        </div>
+        <div class="top-actions">
+          <div class="daynight glass" role="group" aria-label="حالت روز و شب" id="daynight"></div>
+          <button class="icon-btn glass" data-act="settings" aria-label="یادآوری و تنظیمات" id="bellBtn"></button>
+        </div>
+      </header>
+      <section id="view"></section>
+    </main>
+  </div>
+
+  <dialog id="sheet"></dialog>
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
